@@ -39,9 +39,9 @@
   }
 
   if (video && videoToggle) {
-    if (reducedMotion.matches) setVideoState(false);
+    setVideoState(false);
     videoToggle.addEventListener('click', () => setVideoState(video.paused));
-    reducedMotion.addEventListener('change', (event) => setVideoState(!event.matches));
+    reducedMotion.addEventListener('change', (event) => { if (event.matches) setVideoState(false); });
   }
 
   const carousel = document.querySelector('[data-carousel]');
@@ -77,7 +77,7 @@
       manuallyPaused = paused;
       toggle.setAttribute('aria-pressed', String(paused));
       toggle.setAttribute('aria-label', paused ? 'Play carousel' : 'Pause carousel');
-      toggle.textContent = paused ? '▶' : 'Ⅱ';
+      toggle.textContent = paused ? 'Play slideshow' : 'Pause slideshow';
       if (paused) stopCarousel(); else startCarousel();
     }
 
